@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudyFlow | Student Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#overview"><span class="brand-mark">S</span> StudyFlow</a>
+      <p class="nav-label">WORKSPACE</p>
+      <nav aria-label="Main navigation">
+        <a class="nav-link active" href="#overview" aria-current="page">Dashboard</a>
+        <a class="nav-link" href="#tasks">My tasks</a>
+        <a class="nav-link" href="#deadlines">Deadlines</a>
+        <a class="nav-link" href="#progress">Study progress</a>
+        <a class="nav-link" href="#add-task">Add task</a>
+        <a class="nav-link" href="#planner">Study planner</a>
+      </nav>
+      <div class="sidebar-note">Student workspace<br><span>Flask task planner</span></div>
+    </aside>
+    <main class="main-content" id="overview">
+      <header class="page-header">
+        <div><p class="eyebrow">STUDENT WORKSPACE</p><h1>Dashboard overview</h1>
+          <p class="muted">Plan your study time and stay on top of assignments.</p></div>
+        <a class="button" href="#add-task">+ Add task</a>
+      </header>
+      <section class="stats" aria-label="Dashboard summary">
+        <article class="stat"><p>Total tasks</p><strong id="total-count">0</strong><span>All subjects</span></article>
+        <article class="stat"><p>Completed</p><strong id="completed-count">0</strong><span>Tasks finished</span></article>
+        <article class="stat"><p>Pending</p><strong id="pending-count">0</strong><span>Tasks remaining</span></article>
+        <article class="stat"><p>Completion</p><strong id="completion-count">0%</strong><span>Overall progress</span></article>
+      </section>
+      <div class="content-grid">
+        <section class="panel" id="tasks">
+          <h2>Task cards</h2><p class="muted">Manage your study tasks</p>
+          <div class="task-list" id="task-list"></div>
+        </section>
+        <div class="side-panels">
+          <section class="panel" id="deadlines">
+            <h2>Upcoming deadlines</h2><p class="muted">Pending tasks, earliest first</p>
+            <ul class="deadline-list" id="deadline-list"></ul>
+          </section>
+          <section class="panel" id="progress">
+            <h2>Study progress</h2>
+            <p class="muted" id="progress-text">0 of 0 tasks completed</p>
+            <progress id="progress-bar" value="0" max="100" aria-label="Tasks completed">0%</progress>
+            <p class="progress-caption" id="progress-caption">0% complete</p>
+          </section>
+        </div>
+      </div>
+      <section class="panel form-panel" id="add-task">
+        <h2 id="form-heading">Add a task</h2><p class="muted" id="form-description">Tasks are saved in the local database.</p>
+        <form class="task-form">
+          <label>Task title<input type="text" name="title" maxlength="200" placeholder="e.g. Finish assignment" required></label>
+          <label>Subject<select name="subject" required><option value="">Choose a subject</option><option>Mathematics</option><option>Physics</option><option>English</option></select></label>
+          <label>Priority<select name="priority"><option>Low</option><option>Medium</option><option>High</option></select></label>
+          <label>Deadline<input type="date" name="deadline" required></label>
+          <label>Estimated minutes<input type="number" name="minutes" min="1" max="1440" placeholder="30"></label>
+          <div class="form-actions"><button class="button" type="submit" id="save-task">Save task</button><button class="secondary" type="button" id="cancel-edit" hidden>Cancel edit</button></div>
+        </form>
+      </section>
+      <section class="panel form-panel" id="planner">
+        <h2>AI study planner</h2>
+        <p class="muted">Mock planner: create a schedule from today until the day before your exam.</p>
+        <form id="planner-form" class="task-form">
+          <div id="subject-inputs"></div>
+          <button type="button" class="secondary" id="add-subject">Add subject</button>
+          <label>Available study hours per day<input name="hours" type="number" min="0.5" max="12" step="0.5" value="2" required></label>
+          <label>Exam date<input name="exam" type="date" required></label>
+          <button class="button" type="submit" id="generate-plan">Generate schedule</button>
+        </form>
+        <p id="plan-status" role="status" aria-live="polite"></p>
+        <div id="plan-results"></div>
+      </section>
+      <p id="status" role="status" aria-live="polite"></p>
+      <footer>StudyFlow · Flask task planner</footer>
+    </main>
+  </div>
+  <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='js/planner.js') }}" defer></script>
+</body>
+</html>

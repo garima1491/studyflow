@@ -1,0 +1,23 @@
+/* Shared foundations: colors, typography and basic elements. */
+:root {
+  --bg: #f4f6fb;
+  --surface: #ffffff;
+  --ink: #17233b;
+  --muted: #58677f;
+  --primary: #315bd6;
+  --border: #dce3ee;
+  --radius: 16px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.5; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: clamp(1.8rem, 3vw, 2.6rem); line-height: 1.15; letter-spacing: -.04em; }
+h2 { font-size: 1.25rem; letter-spacing: -.02em; }
+h3 { font-size: 1.05rem; }
+.muted { color: var(--muted); }
+.button { display: inline-block; background: var(--primary); color: white; border: 0; border-radius: 10px; padding: .8rem 1.1rem; font: inherit; font-weight: 650; cursor: pointer; }
+.button:hover { background: #2448b6; }
+:focus-visible { outline: 3px solid #7395ff; outline-offset: 3px; }
+.button:disabled { opacity: .55; cursor: not-allowed; }
